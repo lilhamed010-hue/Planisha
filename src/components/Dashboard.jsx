@@ -74,7 +74,8 @@ export default function Dashboard() {
             { id: 4, title: 'مرور یادداشت‌ها', completed: true },
           ]
     )
-  }, [])
+  }, [getSessionsByDate])
+
   const fetchAiSuggestion = async () => {
     setLoading(true)
     setError('')
