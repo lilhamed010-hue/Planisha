@@ -1,0 +1,118 @@
+/**
+ * Theme CSS Variables Reference
+ * These variables are injected by ThemeContext.jsx
+ * Use these in your CSS or access via getComputedStyle()
+ */
+
+:root {
+  /* Rose-Burgundy Theme Colors */
+  --color-primary: #A83255;
+  --color-accent: #F2C1C7;
+  --color-dark: #6B1B35;
+  --color-light: #FDF2F7;
+  --color-text: #1A1A1A;
+  --color-background: #FFFFFF;
+
+  /* Semantic Colors */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Glassmorphism Effects */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-backdrop: blur(10px);
+  --glass-border: rgba(255, 255, 255, 0.2);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Light Theme Overrides */
+[data-theme='light'] {
+  --color-primary: #F5F5F5;
+  --color-accent: #E0E0E0;
+  --color-text: #1A1A1A;
+  --color-background: #FFFFFF;
+}
+
+/* Example Glassmorphism Mixin */
+.glassmorphism {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+}
+
+.glassmorphism-lg {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2rem;
+}
+
+/* Tailwind Utility Classes for Dashboard */
+@layer utilities {
+  .glass-card {
+    @apply rounded-3xl backdrop-blur-xl border border-white border-opacity-20 shadow-xl hover:shadow-2xl transition-all duration-300;
+  }
+
+  .glass-sm {
+    @apply rounded-2xl backdrop-blur-lg border border-white border-opacity-20 transition-all;
+  }
+
+  .text-primary {
+    color: var(--color-primary);
+  }
+
+  .bg-primary {
+    background-color: var(--color-primary);
+  }
+
+  .text-accent {
+    color: var(--color-accent);
+  }
+
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+
+  .border-primary {
+    border-color: var(--color-primary);
+  }
+
+  .progress-bar {
+    @apply w-full h-2 bg-white bg-opacity-30 rounded-full overflow-hidden;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  }
+}
+
+/* Glassmorphism Animation */
+@keyframes glassglow {
+  0% {
+    box-shadow: 0 0 20px rgba(168, 50, 85, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(168, 50, 85, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(168, 50, 85, 0.3);
+  }
+}
+
+.glass-glow {
+  animation: glassglow 3s ease-in-out infinite;
+}
